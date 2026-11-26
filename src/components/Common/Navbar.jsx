@@ -36,15 +36,15 @@ function Navbar() {
   const { totalItems } = useSelector((state) => state.cart)
   const location = useLocation()
 
-  const [subLinks, setSubLinks] = useState([])
-  const [loading, setLoading] = useState(false)
+const [subLinks, setSubLinks] = useState([])
+const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     ;(async () => {
       setLoading(true)
       try {
         const res = await apiConnector("GET", categories.CATEGORIES_API)
-        setSubLinks(res.data.data)
+        setSubLinks(Array.isArray(res?.data?.data) ? res.data.data : [])
       } catch (error) {
         console.log("Could not fetch Categories.", error)
       }
